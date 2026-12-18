@@ -1,145 +1,65 @@
 def print_square(n):
-    """
-    Print a square of asterisks with side length n.
-
-    For example, if n is 3, the output should be:
-    ***
-    ***
-    ***
-    """
-    
-   for _ in range(n):
-    print("*" * n)
+    """Print a square of asterisks with side length n."""
+    for _ in range(n):
+        print("*" * n)
 
 
 def is_odd(n):
-    """
-    Return True if n is odd, False otherwise.
-    """
-   
-def is_odd(n):
-    if n % 2 != 0:
-        return True
-    else:
-        return False
+    """Return True if n is odd, False otherwise."""
+    return n % 2 != 0
 
 
 def median_of_three(a, b, c):
-    """
-    Return the median of three numbers a, b, and c.
-    """
-
-  def median_of_three(a, b, c):
-    # if a is the middle
-    if (a >= b and a <= c) or (a <= b and a >= c):
-        return a
-    # if b is the middle
-    elif (b >= a and b <= c) or (b <= a and b >= c):
-        return b
-    # otherwise c is the middle
-    else:
-        return c
+    """Return the median of three numbers."""
+    return sorted([a, b, c])[1]
 
 
 def is_palindrome(s):
-    """
-    Return True if the string s is a palindrome, False otherwise.
-
-    A palindrome reads the same forwards and backwards. You can
-    implement it as a simple check to see if s is equal to its
-    reversal.
-    """
-    
-def is_palindrome(s):
-    reversed_s = ""
-    for ch in s:
-        reversed_s = ch + reversed_s
-    return s == reversed_s
+    """Return whether s reads the same forwards and backwards."""
+    return s == s[::-1]
 
 
 def factorial(n):
-    """
-    Return the factorial of n.
-
-    The factorial of a non-negative integer n is the product of all
-    positive integers less than or equal to n. Please implement this
-    function with a for loop.
-    """
-   
-  def factorial(n):
-    result = 1
+    """Return the factorial of a non-negative integer using a for loop."""
+    product = 1
     for i in range(1, n + 1):
-        result = result * i
-    return result
+        product *= i
+    return product
 
 
-def count_of_latin_vowels(s):
-    """
-    Return the number of vowels in the string s.
-
-    The vowels are 'a', 'e', 'i', 'o', and 'u'. You can implement this
-    function using a for loop to iterate through the string.
-    """
-  
-def count_of_latin_vowels(s):
-    vowels = "aeiou"
-    count = 0
-    for ch in s.lower():
-        if ch in vowels:
-            count += 1
-    return count
+def count_of_latin_vowels(word):
+    """Return the number of Latin vowels in word, ignoring case."""
+    counter = 0
+    for letter in word.lower():
+        if letter in "aeiou":
+            counter += 1
+    return counter
 
 
 def at_beginning_or_end(part, whole):
-    """
-    Return True if the part is a prefix or a suffix of whole.
-    """
-    
-def at_beginning_or_end(part, whole):
-    # prefix check
-    if whole[:len(part)] == part:
-        return True
-    # suffix check
-    if whole[-len(part):] == part:
-        return True
-    return False
+    """Return whether part is a prefix or suffix of whole."""
+    return whole.startswith(part) or whole.endswith(part)
 
 
 def longest_string(strings):
-    """
-    Return the longest string from a list of strings.
-
-    If there are multiple strings with the same maximum length, return
-    the first one encountered.
-    """
-   
- def longest_string(strings):
+    """Return the first longest string, or an empty string for an empty list."""
     longest = ""
-    for s in strings:
-        if len(s) > len(longest):
-            longest = s
+    for string in strings:
+        if len(string) > len(longest):
+            longest = string
     return longest
 
 
 def collatz(n):
-    """
-    Return the Collatz sequence starting from n.
-
-    The Collatz sequence is defined as follows:
-    - If n is even, the next term is n / 2.
-    - If n is odd, the next term is 3n + 1.
-    - The sequence ends when it reaches 1.
-    """
-
-  def collatz(n):
-    seq = [n]
+    """Return the Collatz sequence from a positive integer n through 1."""
+    sequence = [n]
     while n != 1:
         if n % 2 == 0:
             n = n // 2
         else:
             n = 3 * n + 1
-        seq.append(n)
-    return seq
+        sequence.append(n)
+    return sequence
 
 
 def test_print_square():
@@ -231,13 +151,14 @@ def test_collatz():
     ]
 
 
-test_print_square()
-test_is_odd()
-test_median_of_three()
-test_factorial()
-test_is_palindrome()
-test_count_of_latin_vowels()
-test_at_beginning_or_end()
-test_longest_string()
-test_collatz()
-print("All tests passed!")
+if __name__ == "__main__":
+    test_print_square()
+    test_is_odd()
+    test_median_of_three()
+    test_factorial()
+    test_is_palindrome()
+    test_count_of_latin_vowels()
+    test_at_beginning_or_end()
+    test_longest_string()
+    test_collatz()
+    print("All tests passed!")

@@ -10,6 +10,8 @@ def show_all_animals():
     print("• Clover the Bunny 🐇")
     print("• Coco the Baby Goat 🐐")
     print("• Arno the Alligator 🐊")
+    print("• Barry the Bear 🐻")
+    print("• Ollie the Otter 🐾")
 
 
 def pet_animal(animal):
@@ -19,8 +21,26 @@ def pet_animal(animal):
         print("Coco the Baby Goat thanks you! 🥰")
     elif animal == "arno":
         print("Actually, we cannot allow you to pet Arno. ⛔️")
+    elif animal == "barry":
+        print("Barry the Bear is so warm and fuzzy! 🐻")
+    elif animal == "ollie":
+        print("Ollie the Otter splashes you happily! 🐾")
     else:
         print("Sorry, I don't know that animal")
+
+def feed_animal(animal):
+    if animal == "clover":
+        print("Clover happily munches on some hay! 🐇")
+    elif animal == "coco":
+        print("Coco nibbles the hay you offer! 🐐")
+    elif animal == "arno":
+        print("A zookeeper feeds Arno while you watch safely! 🐊")
+    elif animal == "barry":
+        print("Barry munches on a honeycomb! 🐻")
+    elif animal == "ollie":
+        print("Ollie the Otter enjoys some fish! 🐾")
+    else:
+        print("Sorry, I don't know that animal. Type 'see' for their names.")
 
 
 print("Welcome to the Petting Zoo!")
@@ -36,8 +56,16 @@ while keep_going:
     elif response.startswith("pet "):
         animal = response[4:]
         pet_animal(animal)
+       elif response.startswith("feed "):
+            animal = response[len("feed "):].strip()
+            feed_animal(animal)
+        elif response in {"pet", "feed"}:
+            print("Please include the animal's name, such as 'pet barry' or 'feed ollie'.")
     elif response == "bye":
         print("Goodbye!")
         keep_going = False
     else:
         print("Sorry, I don't understand that command.")
+
+if __name__ == "__main__":
+    main()
