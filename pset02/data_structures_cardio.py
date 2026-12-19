@@ -1,3 +1,6 @@
+from collections import Counter
+
+
 def third_element(t):
     """Return a tuple's third element; reject wrong types or short tuples."""
     if not isinstance(t, tuple):
@@ -67,11 +70,9 @@ def most_frequent_value_or_values(d):
     if not d:
         return set()
 
-    frequencies = {}
-    for value in d.values():
-        frequencies[value] = frequencies.get(value, 0) + 1
-    highest = max(frequencies.values())
-    return {value for value, count in frequencies.items() if count == highest}
+    counts = Counter(d.values())
+    highest = max(counts.values())
+    return {value for value, count in counts.items() if count == highest}
 
 
 def key_is_in_both_dictionaries(d1, d2, key):
@@ -85,10 +86,7 @@ def word_frequencies(s):
     """Count whitespace-separated words, preserving case and punctuation."""
     if not isinstance(s, str):
         raise TypeError("Input must be a string")
-    frequencies = {}
-    for word in s.split():
-        frequencies[word] = frequencies.get(word, 0) + 1
-    return frequencies
+    return dict(Counter(s.split()))
 
 
 def _assert_raises(exception_type, func, *args):

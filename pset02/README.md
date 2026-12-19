@@ -41,3 +41,9 @@ Answers must contain 1 to 30 characters after extra spaces are removed.
 The program keeps punctuation after placeholders and asks whether the
 player wants another story. Enter `yes`, `y`, or another accepted yes
 answer to continue; enter `no` or `exit` to stop.
+
+## Revisions (Post-Review)
+
+- Fixed the `SyntaxError` in `mad_libs.py` by closing `YES_ANSWERS`, renaming constants (`TEMPLATES`, `YES_ANSWERS`), wrapping long lines, and adding `a`/`an` article handling.
+- Updated `data_structures_cardio.py` to use `collections.Counter` for value/word frequency counts.
+- Verified with `python data_structures_cardio.py` and `python -m py_compile mad_libs.py`.
