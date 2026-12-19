@@ -38,3 +38,9 @@ python number_guesser.py
 The secret number is not printed. Input is stripped of extra spaces,
 invalid or out-of-range guesses do not count as attempts, and a
 first-guess win correctly says `1 attempt`.
+
+## Revisions (Post-Review)
+
+- Shortened the `longest_string` docstring in `functions_cardio.py` to stay under 80 characters.
+- Updated `number_guesser.py` to strip/lowercase input, validate `1`–`1000` guesses before incrementing attempts, use `sys.exit(0)`, report `1 attempt` vs. `attempts`, and print a message between rounds.
+- Verified with `python functions_cardio.py` and `python -m py_compile number_guesser.py`.

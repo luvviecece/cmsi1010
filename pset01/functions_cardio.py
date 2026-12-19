@@ -42,7 +42,7 @@ def at_beginning_or_end(part, whole):
 
 
 def longest_string(strings):
-    """Return the first longest string, or an empty string for an empty list."""
+    """Return the first longest string, or "" if empty."""
     longest = ""
     for string in strings:
         if len(string) > len(longest):
