@@ -2,21 +2,60 @@ import math
 
 
 class Rectangle:
-    def __init__ (self, width, height):
-        self.width = width  
+    def __init__(self, width, height):
+        self.width = width
         self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+    def __str__(self):
+        return f"Rectangle({self.width} x {self.height})"
 
 
 class Circle:
-    def __init__( )
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return math.pi * self.radius ** 2
+
+    def circumference(self):
+        return 2 * math.pi * self.radius
+
+    def __str__(self):
+        return f"Circle(radius={self.radius})"
 
 
 class Song:
-    def __init__
+    def __init__(self, title, artist, duration):
+        self.title = title
+        self.artist = artist
+        self.duration = duration
+
+    def __str__(self):
+        return f"{self.title} by {self.artist} ({self.duration}s)"
+
+    def play(self):
+        print(f"Playing {self}")
 
 
 class Playlist:
-    def __init__
+    def __init__(self):
+        self.songs = []
+
+    def add_song(self, song):
+        self.songs.append(song)
+
+    def __str__(self):
+        return "|".join(str(song) for song in self.songs)
+
+    def play_all(self):
+        for song in self.songs:
+            song.play()
 
 
 def test_rectangle():
@@ -28,8 +67,8 @@ def test_rectangle():
 
 def test_circle():
     circle = Circle(5)
-    assert circle.area() == 25*math.pi
-    assert circle.circumference() == 10*math.pi
+    assert circle.area() == 25 * math.pi
+    assert circle.circumference() == 10 * math.pi
     assert str(circle) == "Circle(radius=5)"
 
 
